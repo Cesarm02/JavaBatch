@@ -1,0 +1,37 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: JavaBatch
+  labels:
+    app: JavaBatch
+spec:
+  type: ClusterIP
+  selector:
+    app: JavaBatch
+  ports:
+    - name: tcp
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+---
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: JavaBatch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: JavaBatch
+  template:
+    metadata:
+      labels:
+        app: JavaBatch
+        version: v1
+    spec:
+      containers:
+      - name: JavaBatch
+        image: JavaBatch
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
