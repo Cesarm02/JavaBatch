@@ -1,4 +1,4 @@
-package microservices.JavaBatch.types;
+package microservices.JavaBatch.database;
 
 import lombok.Data;
 import lombok.Setter;
@@ -8,7 +8,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 @Setter
-@Data
 public class CustomerDb {
     private Connection connection = null;
 
@@ -16,8 +15,6 @@ public class CustomerDb {
 
         String username = System.getenv().get("USER_DB");
         String password = System.getenv().get("PASSWORD_DB");
-
-        try{
             this.connection = DriverManager.getConnection("jdbc:postgresql://localhost:5432/DigitalShop",
                     username, password);
             if(this.connection != null) {
@@ -26,9 +23,6 @@ public class CustomerDb {
             }else {
                 System.out.println("No fue posible crear la conexion");
             }
-        }catch (Exception e){
-            throw e;
-        }
         return connection;
     }
 

@@ -1,5 +1,9 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="JavaBatch" type="Application" factoryName="Application">
+    <envs>
+      <env name="USER_DB" value="postgres" />
+      <env name="PASSWORD_DB" value="root" />
+    </envs>
     <option name="MAIN_CLASS_NAME" value="io.helidon.Main" />
     <module name="JavaBatch" />
     <method v="2">

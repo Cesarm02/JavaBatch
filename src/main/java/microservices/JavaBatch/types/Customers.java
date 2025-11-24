@@ -3,7 +3,7 @@ package microservices.JavaBatch.types;
 import lombok.Data;
 
 @Data
-public class Customer {
+public class Customers {
 
     private long customerId;
     private String fullname;
